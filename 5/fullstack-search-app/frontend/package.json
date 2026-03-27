@@ -1,0 +1,18 @@
+{
+  "name": "search-frontend",
+  "version": "1.0.0",
+  "description": "React search frontend with debounce",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "axios": "^1.4.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build"
+  },
+  "eslintConfig": {
+    "extends": ["react-app"]
+  }
+}
