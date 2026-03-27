@@ -55,15 +55,15 @@ Write-Host ""
 # Run demos based on parameter
 switch ($Demo) {
     "choreography" {
-        Run-Demo "Choreography" "event-choreography" "🎭 EVENT CHOREOGRAPHY - Loosely Coupled & Event-Driven"
+        Run-Demo "Choreography" "event-choreography" "EVENT CHOREOGRAPHY - Loosely Coupled, Event-Driven"
     }
     
     "orchestration" {
-        Run-Demo "Orchestration" "event-orchestration" "🎼 EVENT ORCHESTRATION - Centralized Control"
+        Run-Demo "Orchestration" "event-orchestration" "EVENT ORCHESTRATION - Centralized Control"
     }
     
     "both" {
-        Show-Header "🚀 Build Phase - Building Docker Images" "Magenta"
+        Show-Header "Build Phase - Building Docker Images" "Magenta"
         Write-Host "Building choreography image..." -ForegroundColor Cyan
         docker-compose -f docker-compose.yml build event-choreography
         
@@ -71,8 +71,8 @@ switch ($Demo) {
         docker-compose -f docker-compose.yml build event-orchestration
         
         Write-Host "`n"
-        Run-Demo "Choreography" "event-choreography" "🎭 EVENT CHOREOGRAPHY - Loosely Coupled & Event-Driven"
-        Run-Demo "Orchestration" "event-orchestration" "🎼 EVENT ORCHESTRATION - Centralized Control"
+        Run-Demo "Choreography" "event-choreography" "EVENT CHOREOGRAPHY - Loosely Coupled, Event-Driven"
+        Run-Demo "Orchestration" "event-orchestration" "EVENT ORCHESTRATION - Centralized Control"
     }
 }
 
