@@ -7,12 +7,11 @@ WORKDIR /app
 COPY src/ src/
 COPY pom.xml .
 
-# Compile Java files
+# Compile all Java files
 RUN mkdir -p target/classes && \
-    javac -d target/classes src/main/java/com/fooddelivery/**/*.java src/main/java/com/fooddelivery/*.java 2>/dev/null || \
-    javac -d target/classes \
-        src/main/java/com/fooddelivery/orchestrator/OrderOrchestrator.java \
-        src/main/java/com/fooddelivery/OrchestrationDemo.java
+    find src -name "*.java" -exec ls {} \; && \
+    javac -d target/classes src/main/java/com/fooddelivery/orchestrator/*.java \
+          src/main/java/com/fooddelivery/*.java
 
 # Runtime stage
 FROM eclipse-temurin:17-jre-alpine

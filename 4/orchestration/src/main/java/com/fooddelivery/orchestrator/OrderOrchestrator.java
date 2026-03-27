@@ -79,26 +79,3 @@ public class OrderOrchestrator {
         return sb.toString();
     }
 }
-
-// Orchestration-specific Services (called by Orchestrator)
-public class PaymentOrchestrationService {
-    public boolean processPayment(Long orderId, Double amount) {
-        // Simulate payment - 90% success rate
-        boolean success = Math.random() > 0.1;
-        System.out.println("   💳 Processing payment for Order #" + orderId);
-        System.out.println("   Amount: $" + amount);
-        System.out.println("   Result: " + (success ? "APPROVED" : "DECLINED"));
-        return success;
-    }
-}
-
-public class DeliveryOrchestrationService {
-    public String assignDelivery(Long orderId, String address) {
-        String[] drivers = {"Driver-Alpha", "Driver-Beta", "Driver-Gamma"};
-        String driver = drivers[(int)(Math.random() * drivers.length)];
-        System.out.println("   🚗 Assigning driver for Order #" + orderId);
-        System.out.println("   Address: " + address);
-        System.out.println("   Assigned: " + driver);
-        return driver;
-    }
-}
