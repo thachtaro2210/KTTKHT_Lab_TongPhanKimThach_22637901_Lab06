@@ -1,0 +1,308 @@
+GEMINI AI PROMPTS FOR ARCHITECTURE DIAGRAMS
+============================================================================
+
+📌 PROMPT 1: EVENT CHOREOGRAPHY ARCHITECTURE
+============================================================================
+
+Copy and paste this into Gemini/Claude to generate the choreography diagram:
+
+---
+
+Create a professional software architecture diagram showing Event Choreography pattern for a food delivery system with the following elements:
+
+COMPONENTS:
+1. "Order Service" box/rectangle on the left
+2. "Payment Service" box/rectangle in the middle-left
+3. "Delivery Service" box/rectangle in the middle-right  
+4. "Notification Service" box/rectangle at the bottom
+5. Central "Event Bus" oval/circle in the middle
+
+FLOW ARROWS (use different colors/styles):
+- From Order Service to Event Bus: "OrderCreatedEvent" (solid arrow)
+- From Event Bus to Payment Service: "Subscribe: OrderCreatedEvent" (dashed arrow)
+- From Payment Service to Event Bus: "PaymentProcessedEvent" (solid arrow)
+- From Event Bus to Delivery Service: "Subscribe: PaymentProcessedEvent" (dashed arrow)
+- From Delivery Service to Event Bus: "DeliveryAssignedEvent" (solid arrow)
+- From Event Bus to Notification Service: "All events" (dashed arrow pointing down)
+
+STYLING:
+- Use blue/cyan colors for services
+- Use purple/orange for Event Bus
+- Use green for outgoing events (Publish)
+- Use yellow/orange for incoming events (Subscribe)
+- Add labels for each arrow showing event type
+- Show 3-4 services arranged in a distributed pattern
+- Emphasize loose coupling with space between components
+
+TITLE: "Event Choreography Pattern - Loosely Coupled"
+
+ANNOTATIONS:
+- Add note: "Services communicate through events"
+- Add note: "No central orchestrator (fully decoupled)"
+- Add note: "Each service listens independently"
+- Add note: "Scalable and resilient architecture"
+
+---
+
+Generated diagram should show: Services are independent, all connected to central event bus, events flowing between services asynchronously.
+
+
+📌 PROMPT 2: EVENT ORCHESTRATION ARCHITECTURE
+============================================================================
+
+Copy and paste this into Gemini/Claude to generate the orchestration diagram:
+
+---
+
+Create a professional software architecture diagram showing Event Orchestration pattern for a food delivery system with the following elements:
+
+COMPONENTS:
+1. "Order Orchestrator" as a large/central box/circle (emphasize central position)
+2. "Payment Service" box/rectangle on the left
+3. "Delivery Service" box/rectangle on the middle-right
+4. "Order Database" cylinder/storage symbol at the bottom
+
+FLOW ARROWS (show sequential, synchronous flow):
+- From Order Orchestrator to Payment Service: Numbered "1. Call processPayment()" (solid red arrow)
+- From Payment Service back to Order Orchestrator: "2. Return paymentStatus" (solid green arrow)
+- From Order Orchestrator to Delivery Service: Numbered "3. Call assignDelivery()" (solid red arrow)
+- From Delivery Service back to Order Orchestrator: "4. Return driverInfo" (solid green arrow)
+- From Order Orchestrator to Order Database: "Update Workflow State" (dotted arrow)
+
+STYLING:
+- Use large red/prominent color for central Orchestrator
+- Use blue for service boxes
+- Use green/teal for return arrows
+- Use numbered sequence (1,2,3,4) on arrows
+- Show orchestrator as command center/hub
+- Use different arrow styles: solid for commands, dotted for state updates
+- Show services positioned around orchestrator
+
+TITLE: "Event Orchestration Pattern - Centralized Control"
+
+ANNOTATIONS:
+- Add note: "Central Orchestrator controls workflow"
+- Add note: "Synchronous request/response communication"
+- Add note: "Orchestrator maintains state machine"
+- Add note: "Sequential execution guaranteed"
+- Add note: "Single point of failure: Orchestrator"
+
+---
+
+Generated diagram should show: One central orchestrator commanding multiple services in a hub-and-spoke pattern, sequential numbered steps, clear control flow.
+
+
+📌 PROMPT 3: COMPARISON SIDE-BY-SIDE DIAGRAM
+============================================================================
+
+Copy and paste this into Gemini/Claude to generate comparison visualization:
+
+---
+
+Create a side-by-side comparison diagram showing Event Choreography vs Event Orchestration patterns. 
+
+LEFT SIDE (Event Choreography):
+- Title: "Event Choreography"
+- Show 4 service boxes arranged in a circle/distributed pattern
+- Central element: "Event Bus" (cloud or oval shape)
+- Show bidirectional arrows between services and event bus
+- Use blue and purple colors
+- Add label: "Loose Coupling" at top
+- Bottom label: "Scaleable, Resilient"
+- Use gradient or light color scheme
+
+RIGHT SIDE (Event Orchestration):
+- Title: "Event Orchestration" 
+- Show central "Orchestrator" box (large, prominent, red/orange)
+- Show 3 service boxes positioned around orchestrator
+- Show numbered arrows (1,2,3,4) from orchestrator to services
+- Use red/orange for orchestrator, blue for services
+- Add label: "Tight Coupling" at top
+- Bottom label: "Clear Control, Single Failure Point"
+- Use gradient or light color scheme
+
+MIDDLE SECTION (Comparison Table):
+Show a comparison table between the two patterns with rows:
+- Coupling Level
+- Scalability
+- Debugging Difficulty
+- Single Point of Failure
+- Message Ordering
+
+STYLING:
+- Split screen with dividing line
+- Professional enterprise architecture style
+- Use consistent color palette
+- Add icons if possible (thumbs up for pros, warning for cons)
+
+TITLE: "Event Choreography vs Orchestration - Architecture Comparison"
+
+---
+
+Generated diagram should show both patterns clearly differentiated, easy to compare, professional enterprise architecture style.
+
+
+📌 PROMPT 4: FOOD DELIVERY WORKFLOW DIAGRAM
+============================================================================
+
+Copy and paste this into Gemini/Claude to generate detailed workflow:
+
+---
+
+Create a detailed workflow diagram for a food delivery system showing the complete order journey:
+
+SWIMLANES (actors):
+1. Customer (top lane)
+2. Order Service (second lane)
+3. Payment Service (third lane)
+4. Delivery Service (bottom lane)
+
+SEQUENCE FLOW:
+1. Customer: "Place Order" box
+   ↓
+2. Order Service: "Create Order" rectangle, produces "OrderCreatedEvent"
+   ↓
+3. Payment Service: "Process Payment" rectangle boxes to event, produces "PaymentProcessedEvent"
+   ↓
+4. Delivery Service: "Assign Driver" rectangle, produces "DeliveryAssignedEvent"
+   ↓
+5. Customer: "Delivery Complete" final state
+
+STYLING:
+- Use swimlane diagram format (vertical lanes for each actor)
+- Use boxes for actions/states
+- Use arrows showing message flow between lanes
+- Use different arrow colors: orange (outgoing), green (incoming), blue (internal)
+- Add timing labels (ms) if applicable
+- Use professional business process diagram style
+
+KEY DECISION POINTS:
+- Payment Success? (Diamond: Yes/No)
+  - Yes → Continue to Delivery
+  - No → Show "Payment Failed" end state
+
+TITLE: "Food Delivery Order Processing - Complete Workflow"
+
+ANNOTATIONS:
+- Add note: "Typical execution time: 2-5 minutes"
+- Add note: "Payment must complete before delivery assignment"
+- Add note: "Services can run in different servers/containers"
+
+---
+
+Generated diagram should show time-sequenced flow of order through system, clear swimlanes, decision points, realistic workflow.
+
+
+📌 PROMPT 5: DEPLOYMENT ARCHITECTURE DIAGRAM
+============================================================================
+
+Copy and paste this into Gemini/Claude to generate deployment topology:
+
+---
+
+Create a deployment architecture diagram for microservices with choreography and orchestration:
+
+INFRASTRUCTURE LAYERS:
+
+LAYER 1 (Client) - Top:
+- Web Browser / Mobile App boxes
+
+LAYER 2 (API Gateway) - Second:
+- "API Gateway" load balancer box
+
+LAYER 3 (Services) - Middle (3 containers):
+- Container: "Order Service (Replica-1)"
+- Container: "Payment Service (Replica-1)" 
+- Container: "Delivery Service (Replica-1)"
+- Show each in Docker container representation
+
+LAYER 4 (Message/Event Layer) - Fourth:
+- "Kafka/RabbitMQ Broker" or "Event Bus" as central messaging component
+- Show 3 topics/queues: "order-events", "payment-events", "delivery-events"
+
+LAYER 5 (Data) - Bottom:
+- "H2 In-Memory Database" cylinders for each service
+- Show each service has its own database
+
+CONNECTIONS:
+- Arrows from API Gateway to each service
+- Arrows from services to Event Bus/Broker
+- Arrows from Event Bus to services (showing subscriptions)
+- Arrows from services to their databases
+
+SCALING INDICATORS:
+- Show dotted boxes indicating "Auto-scale to N replicas"
+- Show multiple instances of services
+
+STYLING:
+- Use container/cloud icons if available
+- Use different colors: blue for services, orange for messaging, green for data
+- Show load balancing
+- Professional cloud-native diagram style
+
+TITLE: "Microservices Deployment Architecture - Event-Driven Food Delivery"
+
+ANNOTATIONS:
+- Add note: "Services deployed in containers"
+- Add note: "Horizontal scaling enabled"
+- Add note: "Asynchronous communication via message broker"
+- Add note: "Each service owns its data"
+
+---
+
+Generated diagram should show cloud-native, containerized architecture, scalable microservices topology, event-driven messaging infrastructure.
+
+
+📌 USAGE INSTRUCTIONS:
+============================================================================
+
+1. Open Gemini AI (https://gemini.google.com) or Claude (https://claude.ai)
+
+2. Select your preferred diagram type from the 5 prompts above
+
+3. Copy the entire section between the "---" markers
+
+4. Paste into the chat/prompt box
+
+5. Click "Send" or "Generate"
+
+6. AI will generate a diagram showing the architecture
+
+7. You can ask follow-up questions:
+   - "Can you add more detail to..."
+   - "Change the colors to..."
+   - "Rotate the layout to..."
+   - "Show how it scales to 1M requests"
+   - "Add error handling paths"
+
+8. Download/screenshot the generated diagram
+
+9. Use in your presentation or documentation
+
+
+📌 TIPS FOR BETTER DIAGRAMS:
+============================================================================
+
+✅ DO:
+- Be specific about components and connections
+- Mention exact service names
+- Specify arrow labels and message types
+- Request specific colors and styling
+- Ask for annotations and notes
+- Include swimlanes for clarity
+
+❌ DON'T:
+- Use vague descriptions
+- Forget to specify connections
+- Mix multiple diagram types in one prompt
+- Assume AI knows your business context
+- Leave styling unspecified
+
+🎨 RECOMMENDED DIAGRAM STYLE:
+- Professional enterprise architecture
+- Color-coded components
+- Clear arrows with labels
+- Numbered sequences where applicable
+- Annotations for key concepts
+- Cloud-native/container compatible
+
