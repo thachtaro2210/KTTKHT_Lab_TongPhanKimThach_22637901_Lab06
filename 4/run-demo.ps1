@@ -28,7 +28,7 @@ function Run-Demo {
         [string]$Description
     )
     
-    Show-Header "🎬 Running: $Description" "Yellow"
+    Show-Header $Description "Yellow"
     
     docker-compose -f docker-compose.yml run --rm $ServiceName
     
@@ -55,11 +55,11 @@ Write-Host ""
 # Run demos based on parameter
 switch ($Demo) {
     "choreography" {
-        Run-Demo "Choreography" "event-choreography" "Event Choreography Pattern (Loosely Coupled)"
+        Run-Demo "Choreography" "event-choreography" "🎭 EVENT CHOREOGRAPHY - Loosely Coupled & Event-Driven"
     }
     
     "orchestration" {
-        Run-Demo "Orchestration" "event-orchestration" "Event Orchestration Pattern (Centralized Control)"
+        Run-Demo "Orchestration" "event-orchestration" "🎼 EVENT ORCHESTRATION - Centralized Control"
     }
     
     "both" {
@@ -71,8 +71,8 @@ switch ($Demo) {
         docker-compose -f docker-compose.yml build event-orchestration
         
         Write-Host "`n"
-        Run-Demo "Choreography" "event-choreography" "EVENT CHOREOGRAPHY - Loosely Coupled Architecture"
-        Run-Demo "Orchestration" "event-orchestration" "EVENT ORCHESTRATION - Centralized Control Architecture"
+        Run-Demo "Choreography" "event-choreography" "🎭 EVENT CHOREOGRAPHY - Loosely Coupled & Event-Driven"
+        Run-Demo "Orchestration" "event-orchestration" "🎼 EVENT ORCHESTRATION - Centralized Control"
     }
 }
 
