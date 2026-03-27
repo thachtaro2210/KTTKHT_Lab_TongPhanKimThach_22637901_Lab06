@@ -1,0 +1,38 @@
+version: '3.9'
+
+services:
+  event-choreography:
+    build:
+      context: ./choreography
+      dockerfile: Dockerfile
+    container_name: lab04-choreography
+    networks:
+      - event-network
+    environment:
+      - JAVA_OPTS=-Xmx256m
+    profiles:
+      - demo
+
+  event-orchestration:
+    build:
+      context: ./orchestration
+      dockerfile: Dockerfile
+    container_name: lab04-orchestration
+    networks:
+      - event-network
+    environment:
+      - JAVA_OPTS=-Xmx256m
+    depends_on:
+      - event-choreography
+    profiles:
+      - demo
+
+networks:
+  event-network:
+    driver: bridge
+
+# Usage:
+# docker-compose --profile demo up --build
+# or run individual:
+# docker-compose -f docker-compose.yml run --rm event-choreography
+# docker-compose -f docker-compose.yml run --rm event-orchestration
