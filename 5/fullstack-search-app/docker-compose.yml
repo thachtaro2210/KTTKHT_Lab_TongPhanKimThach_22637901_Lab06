@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   sqlserver:
     build: ./database
@@ -9,13 +7,15 @@ services:
       MSSQL_SA_PASSWORD: "P@ssw0rd123"
     ports:
       - "1433:1433"
+    volumes:
+      - ./database/init.sql:/app/init.sql
     networks:
       - search-network
     healthcheck:
       test: ["CMD", "/opt/mssql-tools/bin/sqlcmd", "-S", "localhost", "-U", "sa", "-P", "P@ssw0rd123", "-Q", "SELECT 1"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   backend:
     build: ./backend

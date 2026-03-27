@@ -1,18 +1,10 @@
 {
   "name": "search-frontend",
   "version": "1.0.0",
-  "description": "React search frontend with debounce",
+  "description": "Search UI with vanilla JavaScript",
   "private": true,
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "axios": "^1.4.0"
-  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build"
-  },
-  "eslintConfig": {
-    "extends": ["react-app"]
+    "build": "echo 'Frontend ready'",
+    "start": "echo 'Use Docker to run'"
   }
 }

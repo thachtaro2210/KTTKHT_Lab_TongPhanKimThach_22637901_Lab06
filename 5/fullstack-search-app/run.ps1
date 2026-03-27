@@ -27,9 +27,15 @@ if (-not (Check-Docker)) {
 Write-Host "SUCCESS: Docker is running" -ForegroundColor Green
 
 # Parse arguments
-$action = $args[0] -eq 'up' ? 'up' : 'build'
-if ($args[0] -eq 'down') { $action = 'down' }
-if ($args[0] -eq 'logs') { $action = 'logs' }
+if ($args[0] -eq 'down') {
+    $action = 'down'
+} elseif ($args[0] -eq 'logs') {
+    $action = 'logs'
+} elseif ($args[0] -eq 'up') {
+    $action = 'up'
+} else {
+    $action = 'build'
+}
 
 Show-Header "DOCKER COMPOSE - $($action.ToUpper())"
 
@@ -41,8 +47,17 @@ switch ($action) {
         Write-Host "`n2. Starting containers..." -ForegroundColor Yellow
         docker-compose up -d
         
-        Write-Host "`n3. Waiting for services to be ready..." -ForegroundColor Yellow
+        Write-Host "`n3. Initializing database..." -ForegroundColor Yellow
         Start-Sleep -Seconds 15
+        
+        Write-Host "`n4. Running database setup script..." -ForegroundColor Yellow
+        try {
+            docker exec search-db /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P P@ssw0rd123 -i /app/init.sql
+        } catch {
+            Write-Host "Note: Database may already exist (this is OK)" -ForegroundColor Gray
+        }
+        
+        Write-Host "`n5. Waiting for services to be ready..." -ForegroundColor Yellow
         
         Show-Header "SERVICES RUNNING"
         Write-Host "Frontend:  http://localhost:3000" -ForegroundColor Green

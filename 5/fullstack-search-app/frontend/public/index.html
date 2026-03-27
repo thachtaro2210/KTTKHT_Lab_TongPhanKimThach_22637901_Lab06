@@ -3,15 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Search App</title>
+    <title>Full-Stack Search App</title>
+    <link rel="stylesheet" href="../app/App.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        #root { min-height: 100vh; }
+        html, body, #root { min-height: 100vh; }
     </style>
 </head>
 <body>
-    <div id="root"></div>
-    <script src="./app.js"></script>
+    <div id="root">
+        <div class="container">
+            <div class="header">
+                <h1>Full-Stack Search Application</h1>
+                <p>Spring Boot + Vanilla JS + SQL Server in Docker</p>
+            </div>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search products... (debounce 300ms)"
+                    class="search-input"
+                />
+                <span id="loading" class="loading" style="display: none;">Searching...</span>
+            </div>
+
+            <div class="stats">
+                <p>Total searches: <span id="searchCount">0</span></p>
+            </div>
+
+            <div id="results" class="results">
+                <p class="placeholder">Enter a search term to begin</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../app/App.js"></script>
 </body>
 </html>
